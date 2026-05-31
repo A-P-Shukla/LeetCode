@@ -1,24 +1,17 @@
 # 1752. Check if Array Is Sorted and Rotated
 
-### Metadata Table
-Property | Value
---- | ---
-Difficulty | Easy
-Topics | Array
-Date | May 23, 2026
-LeetCode Link | [Check if Array Is Sorted and Rotated](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/)
+| Property | Value |
+| --- | --- |
+| Difficulty | Easy |
+| Topics | Array |
+| Date | May 31, 2026 |
+| LeetCode Link | [https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) |
 
-### Intuition
-The problem asks if the array is originally sorted in non-decreasing order and then rotated by some amount. 
+## Intuition
 
-If we look at a sorted array, it increases monotonically. If we rotate it, we introduce at most one point where the next element is smaller than the current element (a "drop"). 
-For example, in `[3, 4, 5, 1, 2]`, the elements are strictly non-decreasing except at the transition `5 -> 1`.
-Additionally, we must check the transition from the last element back to the first element (i.e., comparing `nums[n-1]` with `nums[0]`). If we treat the array as a circular buffer, there can be at most one position index `i` such that `nums[i] > nums[(i + 1) % n]`.
+A sorted array that has been rotated will have at most **one descent** when viewed as a circular sequence (including the wrap-around from the last element back to the first). If there are zero descents the array is already sorted (rotation by 0). If there is exactly one descent it is a valid rotation. Two or more descents means it cannot be a rotation of a sorted array.
 
-Thus, the core logic is:
-1. Count how many times an element is strictly greater than its subsequent element (using modulo indexing for circularity).
-2. If this count is at most $1$, the array can be formed by rotating a sorted array. Otherwise, it is not possible.
+## Complexity Analysis
 
-### Complexity Analysis
-- **Time Complexity:** $\mathcal{O}(N)$ where $N$ is the number of elements in the array. We perform a single pass through the array.
-- **Space Complexity:** $\mathcal{O}(1)$ as we only need a few variables to count the transitions and keep track of loop indices.
+- **Time Complexity:** $O(n)$ — single pass.
+- **Space Complexity:** $O(1)$.
