@@ -9,21 +9,15 @@
 
 ## Intuition
 
-The naive approach checks every pair $(i, j)$ where $i < j$, giving $O(n^2)$ time. We can do much better with a **Hash Map**.
+The accepted solution uses a **brute-force nested loop**: for every pair of indices `(i, j)` where `i < j`, check whether `nums[i] + nums[j] == target`. The first pair that satisfies the condition is returned.
 
-The key observation is: for each element `nums[i]`, we are looking for a previously seen element equal to `target - nums[i]` (its complement). If we store every element we have seen so far in a hash map (value → index), we can check for the complement in $O(1)$.
-
-The algorithm is a single pass:
-1. For each index `i`, compute `complement = target - nums[i]`.
-2. If `complement` is already in the map, return `[map[complement], i]`.
-3. Otherwise, insert `nums[i] → i` into the map and continue.
-
-This works because by the time we reach the second element of any valid pair, the first element is guaranteed to already be in the map. We never need to look ahead.
-
-**Edge cases handled:**
-- The same element cannot be used twice — since we check the map *before* inserting the current element, `nums[i]` is never matched against itself.
+This avoids using any auxiliary data structure and is straightforward to reason about:
+1. Outer loop over `i` from `0` to `n-2`.
+2. Inner loop over `j` from `i+1` to `n-1`.
+3. If the sum of the two elements equals `target`, return `{i, j}`.
+4. Because the problem guarantees exactly one solution exists, we will always find and return a pair before exhausting the loops.
 
 ## Complexity Analysis
 
-- **Time Complexity:** $O(n)$ — a single pass with $O(1)$ average-case hash map operations per element.
-- **Space Complexity:** $O(n)$ — the hash map stores at most $n$ entries in the worst case (no valid pair until the last element).
+- **Time Complexity:** $O(n^2)$ — the inner loop runs $O(n)$ times for each of the $O(n)$ outer-loop iterations, giving up to $\binom{n}{2}$ pair checks.
+- **Space Complexity:** $O(1)$ — no extra data structures; only the two loop-index variables are used.

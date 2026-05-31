@@ -1,21 +1,21 @@
-#include <vector>
-
-using namespace std;
-
 class Solution {
 public:
-    /**
-     * @brief Removes duplicates in-place from a sorted array using two pointers.
-     * @return The number of unique elements.
-     */
     int removeDuplicates(vector<int>& nums) {
-        if (nums.empty()) return 0;
-        int k = 1; // pointer for the next unique position
-        for (int i = 1; i < (int)nums.size(); ++i) {
-            if (nums[i] != nums[i - 1]) {
-                nums[k++] = nums[i];
+        int n = nums.size();
+        int i = 0;
+        int j = 1;
+
+        while(j < n){
+            if(nums[i] == nums[j]){
+                j++;
+            }
+            else{
+                i++;
+                nums[i] = nums[j];
+                j++;
             }
         }
-        return k;
+
+        return i+1;
     }
 };
