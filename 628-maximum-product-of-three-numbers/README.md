@@ -10,17 +10,18 @@ LeetCode Link | [Maximum Product of Three Numbers](https://leetcode.com/problems
 
 ## Intuition
 
-To maximize the product of three integers in an array, we must consider the signs of the numbers:
-1. **All Positive Numbers (or All Negative)**: The maximum product is simply formed by multiplying the **three largest numbers** in the array.
-2. **Negative Numbers Present**: Multiplying two negative numbers yields a positive product. If we take the **two smallest (most negative) numbers** and multiply them with the **largest positive number**, we can potentially produce a product larger than the product of the three largest numbers.
+To maximize the product of three integers, we must account for negative numbers:
+1. The maximum product of three numbers is either the product of the **three largest** values, or the product of the **two smallest** (most negative) values and the **largest** value — multiplying two negatives yields a positive.
 
-Therefore, the candidate maximum products are always narrowed down to two scenarios:
-- `max1 * max2 * max3` (product of the three largest numbers)
-- `min1 * min2 * max1` (product of the two smallest numbers and the single largest number)
+The C++ solution sorts the array and directly reads these values:
+- `nums[n-1] * nums[n-2] * nums[n-3]` — three largest.
+- `nums[0] * nums[1] * nums[n-1]` — two smallest and one largest.
 
-While sorting the array takes $O(N \log N)$ time, we can optimize this to $O(N)$ time and $O(1)$ space by finding the top 3 maximums (`max1`, `max2`, `max3`) and top 2 minimums (`min1`, `min2`) in a single linear scan.
+The Python solution achieves the same in a **single linear pass** by tracking the top-3 maximums (`max1`, `max2`, `max3`) and top-2 minimums (`min1`, `min2`) without sorting.
+
+Both approaches compare the same two candidate products and return the larger.
 
 ## Complexity Analysis
 
-- **Time Complexity:** $\mathcal{O}(N)$, where $N$ is the number of elements in `nums`. We traverse the array exactly once to track the three largest and two smallest values.
-- **Space Complexity:** $\mathcal{O}(1)$ auxiliary space, as we only maintain a few integer variables.
+- **C++ (sort-based):** Time $O(N \log N)$, Space $O(1)$ auxiliary.
+- **Python (linear scan):** Time $O(N)$, Space $O(1)$ — only five scalar tracking variables.
