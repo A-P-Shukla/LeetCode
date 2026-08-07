@@ -1,0 +1,18 @@
+from typing import Optional
+
+
+class Solution:
+    def minDepth(self, root: Optional['TreeNode']) -> int:
+        if root is None:
+            return 0
+
+        if root.left is None and root.right is None:
+            return 1
+
+        if root.left is None and root.right is not None:
+            return 1 + self.minDepth(root.right)
+
+        if root.right is None and root.left is not None:
+            return 1 + self.minDepth(root.left)
+
+        return 1 + min(self.minDepth(root.left), self.minDepth(root.right))
