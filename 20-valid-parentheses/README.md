@@ -13,8 +13,8 @@ A **stack** models exactly this behavior: we push an opening bracket when we see
 
 Key points:
 
-1. Only three types of brackets exist, so we can map each closing bracket to its corresponding opening one.
-2. If we ever try to pop from an empty stack or the types don’t match, the string is invalid.
+1. Only three types of brackets exist, so we map each closing bracket to its corresponding opening bracket in a hash map.
+2. If we ever try to pop from an empty stack or the types don't match, the string is invalid.
 3. The algorithm runs in a single left‑to‑right pass.
 
 ## Complexity Analysis
