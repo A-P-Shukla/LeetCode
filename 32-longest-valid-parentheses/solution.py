@@ -1,20 +1,15 @@
 class Solution:
-    """
-    Longest Valid Parentheses – O(n) time, O(n) space using a stack.
-    The stack holds indices that act as boundaries for the current
-    valid substring. A sentinel -1 is used to simplify length calculation.
-    """
     def longestValidParentheses(self, s: str) -> int:
         max_len = 0
-        stack = [-1]                       # sentinel index
+        stack = [-1]                       
 
         for i, ch in enumerate(s):
             if ch == '(':
-                stack.append(i)            # potential start of a valid block
-            else:  # ch == ')'
-                stack.pop()                # try to match with a '('
+                stack.append(i)            
+            else:  
+                stack.pop()                
                 if not stack:
-                    stack.append(i)        # no match, new sentinel
+                    stack.append(i)        
                 else:
                     max_len = max(max_len, i - stack[-1])
 
