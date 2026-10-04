@@ -1,6 +1,6 @@
 class Solution:
     def checkValidString(self, s: str) -> bool:
-        low = high = 0  # min and max possible '(' count
+        low = high = 0  
 
         for ch in s:
             if ch == '(':
@@ -9,14 +9,14 @@ class Solution:
             elif ch == ')':
                 low -= 1
                 high -= 1
-            else:  # ch == '*'
-                low -= 1     # treat * as ')'
-                high += 1    # treat * as '('
+            else:  
+                low -= 1     
+                high += 1    
 
             if low < 0:
-                low = 0  # we can treat extra * as empty string
+                low = 0  
 
             if high < 0:
-                return False  # too many ')'
+                return False  
 
         return low == 0
